@@ -35,6 +35,7 @@ TEXT_DIM = "#64748b"
 FIRST_EXAM = min(dt for _, dt in EXAMS)
 WINDOW_W = 480
 WINDOW_H = 620
+APP_VERSION = "1.0.1"
 
 
 def resource_path(relative: str) -> Path:

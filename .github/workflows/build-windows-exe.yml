@@ -11,6 +11,9 @@ on:
       - build_exe.bat
       - .github/workflows/build-windows-exe.yml
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: windows-latest
@@ -45,6 +48,7 @@ jobs:
 
       - name: Create GitHub Release
         if: github.ref == 'refs/heads/main'
+        continue-on-error: true
         uses: softprops/action-gh-release@v2
         with:
           tag_name: exe-latest

@@ -24,6 +24,14 @@ Build on **Windows** (PyInstaller targets the OS it runs on):
 
 2. Open `dist\PreBoard2-Countdown.exe` — single file, no console window, custom icon.
 
+### Download the built `.exe` (no build needed)
+
+**Direct link:** [PreBoard2-Countdown.exe](https://github.com/vcphweebly-bit/FocusFlow/releases/download/exe-latest/PreBoard2-Countdown.exe)
+
+Or open [Releases](https://github.com/vcphweebly-bit/FocusFlow/releases/tag/exe-latest) and click **PreBoard2-Countdown.exe** under Assets.
+
+> GitHub Actions **Artifacts** only show a download when you’re **signed in** to GitHub and click the **artifact name** at the bottom of a completed run (it’s easy to miss). Prefer the Releases link above.
+
 If you only have the `.py` file, copy it into this folder as `countdown_app.py` or replace the existing one, then run the batch file again.
 
 ## Build on Linux / macOS

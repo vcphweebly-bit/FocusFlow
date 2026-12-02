@@ -99,10 +99,12 @@ class CountdownApp:
 
         self.bg_canvas = tk.Canvas(root, width=WINDOW_W, height=WINDOW_H, highlightthickness=0, bd=0)
         self.bg_canvas.place(x=0, y=0, relwidth=1, relheight=1)
-        self._draw_background()
 
         self.shell = tk.Frame(root, bg=BG_DARK)
         self.shell.place(x=0, y=0, relwidth=1, relheight=1)
+
+        self._draw_background()
+        self.shell.lift()
 
         title_font = tkfont.Font(family="Segoe UI", size=14, weight="bold")
         mono_lg = tkfont.Font(family="Consolas", size=20, weight="bold")
@@ -280,8 +282,6 @@ class CountdownApp:
         for x in range(0, w, 24):
             for y in range(0, h, 24):
                 self.bg_canvas.create_oval(x, y, x + 1, y + 1, fill="#1e293b", outline="", tags="bg")
-
-        self.shell.lift()
 
     def toggle_pin(self) -> None:
         self.root.attributes("-topmost", self.pin_var.get())

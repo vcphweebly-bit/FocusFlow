@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import math
 import sys
+import traceback
 from datetime import datetime, timedelta
 from pathlib import Path
 
@@ -35,7 +36,7 @@ TEXT_DIM = "#64748b"
 FIRST_EXAM = min(dt for _, dt in EXAMS)
 WINDOW_W = 480
 WINDOW_H = 620
-APP_VERSION = "1.0.1"
+APP_VERSION = "1.0.2"
 
 
 def resource_path(relative: str) -> Path:
@@ -88,7 +89,7 @@ class GlowCard(tk.Frame):
 class CountdownApp:
     def __init__(self, root: tk.Tk) -> None:
         self.root = root
-        self.root.title("Pre-Board 2 Live Countdown")
+        self.root.title(f"Pre-Board 2 Live Countdown (v{APP_VERSION})")
         self.root.geometry(f"{WINDOW_W}x{WINDOW_H}")
         self.root.resizable(False, False)
         self.root.configure(bg=BG_DARK)
@@ -98,14 +99,8 @@ class CountdownApp:
             self._icon_img = tk.PhotoImage(file=str(icon_path))
             self.root.iconphoto(True, self._icon_img)
 
-        self.bg_canvas = tk.Canvas(root, width=WINDOW_W, height=WINDOW_H, highlightthickness=0, bd=0)
-        self.bg_canvas.place(x=0, y=0, relwidth=1, relheight=1)
-
         self.shell = tk.Frame(root, bg=BG_DARK)
-        self.shell.place(x=0, y=0, relwidth=1, relheight=1)
-
-        self._draw_background()
-        self.shell.lift()
+        self.shell.pack(fill="both", expand=True)
 
         title_font = tkfont.Font(family="Segoe UI", size=14, weight="bold")
         mono_lg = tkfont.Font(family="Consolas", size=20, weight="bold")
@@ -255,35 +250,6 @@ class CountdownApp:
         self._next_exam_span = (EXAMS[-1][1] - FIRST_EXAM).total_seconds() or 1.0
         self.update_timers()
 
-    def _draw_background(self) -> None:
-        w, h = WINDOW_W, WINDOW_H
-        self.bg_canvas.delete("bg")
-        steps = 48
-        for i in range(steps):
-            t = i / max(steps - 1, 1)
-            color = lerp_color(BG_DARK, BG_MID, t * 0.65)
-            y0 = int(h * i / steps)
-            y1 = int(h * (i + 1) / steps) + 1
-            self.bg_canvas.create_rectangle(0, y0, w, y1, fill=color, outline="", tags="bg")
-
-        # Subtle accent orbs
-        for cx, cy, r, alpha in [(60, 120, 90, ACCENT), (420, 480, 110, ACCENT_GLOW), (400, 80, 50, URGENT_DIM)]:
-            self.bg_canvas.create_oval(
-                cx - r,
-                cy - r,
-                cx + r,
-                cy + r,
-                fill="",
-                outline=alpha,
-                width=1,
-                tags="bg",
-            )
-
-        # Grid dots
-        for x in range(0, w, 24):
-            for y in range(0, h, 24):
-                self.bg_canvas.create_oval(x, y, x + 1, y + 1, fill="#1e293b", outline="", tags="bg")
-
     def toggle_pin(self) -> None:
         self.root.attributes("-topmost", self.pin_var.get())
 
@@ -384,9 +350,14 @@ class CountdownApp:
 
 
 def main() -> None:
-    root = tk.Tk()
-    CountdownApp(root)
-    root.mainloop()
+    try:
+        root = tk.Tk()
+        CountdownApp(root)
+        root.mainloop()
+    except Exception:
+        log_path = Path.home() / "PreBoard2-Countdown-error.log"
+        log_path.write_text(traceback.format_exc(), encoding="utf-8")
+        raise
 
 
 if __name__ == "__main__":

@@ -46,14 +46,20 @@ jobs:
           path: dist/PreBoard2-Countdown.exe
           if-no-files-found: error
 
+      - name: Create versioned release asset
+        if: github.ref == 'refs/heads/main'
+        shell: pwsh
+        run: Copy-Item dist/PreBoard2-Countdown.exe dist/PreBoard2-Countdown-v1.0.2.exe
+
       - name: Create GitHub Release
         if: github.ref == 'refs/heads/main'
-        continue-on-error: true
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: exe-latest
-          name: Pre-Board 2 Countdown (Windows)
-          files: dist/PreBoard2-Countdown.exe
-          overwrite_files: true
+          tag_name: v1.0.2
+          name: Pre-Board 2 Countdown v1.0.2 (Windows)
+          files: |
+            dist/PreBoard2-Countdown.exe
+            dist/PreBoard2-Countdown-v1.0.2.exe
+          make_latest: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

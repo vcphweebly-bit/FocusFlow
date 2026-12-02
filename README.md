@@ -26,9 +26,10 @@ Build on **Windows** (PyInstaller targets the OS it runs on):
 
 ### Download the built `.exe` (no build needed)
 
-**Direct link:** [PreBoard2-Countdown.exe](https://github.com/vcphweebly-bit/FocusFlow/releases/download/exe-latest/PreBoard2-Countdown.exe)
+**Direct link (v1.0.2 — use this, not the old `exe-latest` URL):**  
+[PreBoard2-Countdown-v1.0.2.exe](https://github.com/vcphweebly-bit/FocusFlow/releases/download/v1.0.2/PreBoard2-Countdown-v1.0.2.exe)
 
-Or open [Releases](https://github.com/vcphweebly-bit/FocusFlow/releases/tag/exe-latest) and click **PreBoard2-Countdown.exe** under Assets.
+Or open [Releases v1.0.2](https://github.com/vcphweebly-bit/FocusFlow/releases/tag/v1.0.2) and download the **v1.0.2** asset. The window title must show **(v1.0.2)**.
 
 > GitHub Actions **Artifacts** only show a download when you’re **signed in** to GitHub and click the **artifact name** at the bottom of a completed run (it’s easy to miss). Prefer the Releases link above.
 
